@@ -1,0 +1,79 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "app/main.py": { "maxDuration": 300 } },
+  "crons": [ { "path": "/api/internal/cron/daily", "schedule": "0 3 * * *" } ]
+}
+
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": { "app/main.py": { "maxDuration": 300 } },
+  "crons": [ { "path": "/api/internal/cron/daily", "schedule": "0 3 * * *" } ]  "services": {
+    "api": {
+      "root": "api",
+      "framework": "fastapi",
+      "functions": {
+        "app/main.py": {
+          "maxDuration": 300
+        }
+      },
+      "bindings": [
+        {
+          "type": "service",
+          "service": "web",
+          "format": "url",
+          "env": "WEB_INTERNAL_URL"
+        }
+      ]
+    },
+    "web": {
+      "root": "web",
+      "framework": "nextjs",
+      "bindings": [
+        {
+          "type": "service",
+          "service": "api",
+          "format": "url",
+          "env": "API_INTERNAL_URL"
+        }
+      ]
+    }
+  },
+  "crons": [
+    {
+      "path": "/api/internal/cron/daily",
+      "schedule": "0 3 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" },
+        { "key": "Strict-Transport-Security", "value": "max-age=63072000; includeSubDomains" }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/workflows/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    },
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "api"
+      }
+    },
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "web"
+      }
+    }
+  ]
+}
