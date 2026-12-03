@@ -1,0 +1,33 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 var(--s2);
+  border-radius: var(--r-pill);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.neutral {
+  background: var(--track);
+  color: var(--text);
+}
+.sun {
+  background: var(--sun-400);
+  color: var(--on-sun);
+}
+.success {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.warning {
+  background: var(--sun-200);
+  color: var(--sun-800);
+}
+.danger {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}

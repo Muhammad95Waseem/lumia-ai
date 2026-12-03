@@ -1,0 +1,46 @@
+# Secrets: only *.example files are committed (TD 9.5)
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+supabase/signing_keys.json
+supabase/.env
+*.dump
+*.dump.gpg
+*.gpg
+
+# Supabase CLI local state
+supabase/.branches/
+supabase/.temp/
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Vercel and editors
+.vercel/
+.vscode/
+.idea/
+.DS_Store
+
+# written by `npm run gen:api`
+web/.openapi.json

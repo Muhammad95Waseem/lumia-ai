@@ -1,0 +1,22 @@
+.card {
+  min-width: 0;
+  color: var(--text);
+}
+.sm {
+  padding: var(--s4);
+}
+.md {
+  padding: var(--s6);
+}
+.lg {
+  padding: var(--s8);
+}
+.interactive {
+  transition:
+    transform var(--t-base) var(--ease),
+    box-shadow var(--t-base) var(--ease);
+}
+.interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-float);
+}

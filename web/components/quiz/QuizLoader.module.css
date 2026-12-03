@@ -1,0 +1,26 @@
+.skeleton {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  padding: var(--s6) var(--s2) 0 0;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 var(--s5);
+  border-radius: var(--r-pill);
+  background: var(--btn-primary);
+  color: var(--on-btn-primary);
+  font: 500 14px/20px var(--font-body);
+  text-decoration: none;
+}
+.link:focus-visible {
+  outline: 3px solid var(--ink-900);
+  outline-offset: 3px;
+}
+@media (max-width: 1023px) {
+  .skeleton {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

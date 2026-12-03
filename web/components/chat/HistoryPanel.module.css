@@ -1,0 +1,169 @@
+.panel {
+  flex: none;
+  width: 276px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  padding: var(--s5) var(--s4);
+  min-height: 0;
+  height: 100%;
+  border-radius: var(--r-shell);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-card);
+}
+.collapsed {
+  width: 72px;
+  padding: var(--s3) var(--s2);
+  align-items: center;
+}
+.rail {
+  display: none;
+  gap: var(--s3);
+  justify-items: center;
+}
+.collapsed .rail {
+  display: grid;
+}
+.full {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s3);
+  flex: 1;
+  min-height: 0;
+}
+.collapsed .full {
+  display: none;
+}
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.heading {
+  flex: 1;
+  margin: 0;
+  font: 500 20px/25px var(--font-display);
+  color: var(--text);
+}
+.newChat,
+.newIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  border-radius: var(--r-pill);
+  background: var(--btn-primary);
+  color: var(--on-btn-primary);
+  text-decoration: none;
+  font: 500 14px/20px var(--font-body);
+  transition: background var(--t-fast) ease-out;
+}
+.newChat {
+  min-height: 40px;
+}
+.newIcon {
+  width: 44px;
+  height: 44px;
+}
+.newChat:hover,
+.newIcon:hover {
+  background: var(--ink-700);
+}
+.newChat:focus-visible,
+.newIcon:focus-visible {
+  outline: 3px solid var(--ink-900);
+  outline-offset: 3px;
+}
+.search {
+  position: relative;
+}
+.searchIcon {
+  position: absolute;
+  left: var(--s4);
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ink-500);
+  pointer-events: none;
+}
+.search input {
+  padding-left: 40px;
+}
+.list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  align-content: start;
+  gap: var(--s3);
+}
+.ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s1);
+}
+.group {
+  margin: var(--s2) var(--s3) var(--s1);
+  font: 500 12px/16px var(--font-body);
+  color: var(--text-3);
+}
+.moreRow {
+  display: flex;
+  justify-content: center;
+  padding: var(--s2) 0;
+}
+.skeletons {
+  display: grid;
+  gap: var(--s2);
+}
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  background: rgba(18, 18, 18, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+/* Tablet and mobile: the panel becomes a slide-over drawer (PRD 6.3.11). */
+@media (max-width: 1023px) {
+  .panel,
+  .collapsed {
+    position: fixed;
+    z-index: 31;
+    top: var(--s5);
+    bottom: var(--s5);
+    left: var(--s5);
+    width: min(320px, calc(100vw - 40px));
+    padding: var(--s5) var(--s4);
+    align-items: stretch;
+    background: var(--solid);
+    backdrop-filter: none;
+    transform: translateX(calc(-100% - var(--s5)));
+    visibility: hidden;
+    transition:
+      transform var(--t-modal) var(--ease),
+      visibility 0s linear var(--t-modal);
+  }
+  .collapsed .rail {
+    display: none;
+  }
+  .collapsed .full {
+    display: flex;
+  }
+  .open {
+    transform: none;
+    visibility: visible;
+    transition:
+      transform var(--t-modal) var(--ease),
+      visibility 0s;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .open {
+    transition: none;
+  }
+}

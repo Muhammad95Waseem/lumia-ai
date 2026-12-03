@@ -1,0 +1,116 @@
+.root {
+  max-width: 780px;
+  font-size: 15px;
+  line-height: 24px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.root > :first-child {
+  margin-top: 0;
+}
+.root > :last-child {
+  margin-bottom: 0;
+}
+.root p {
+  margin: 0 0 var(--s3);
+}
+.root ul,
+.root ol {
+  margin: 0 0 var(--s3);
+  padding-left: var(--s6);
+}
+.root li + li {
+  margin-top: var(--s1);
+}
+.root blockquote {
+  margin: 0 0 var(--s3);
+  padding: var(--s1) var(--s4);
+  border-left: 3px solid var(--sun-500);
+  color: var(--text-2);
+}
+.root hr {
+  margin: var(--s4) 0;
+  border: 0;
+  height: 6px;
+  background-image: var(--hatch);
+}
+.root :not(pre) > code {
+  padding: 1px var(--s2);
+  border-radius: var(--r-inline);
+  background: var(--track);
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  font-variant-ligatures: none;
+}
+.root a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.h3 {
+  margin: var(--s4) 0 var(--s2);
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 500;
+}
+.h4 {
+  margin: var(--s4) 0 var(--s2);
+  font-size: 16px;
+  line-height: 21px;
+  font-weight: 500;
+}
+.h5 {
+  margin: var(--s3) 0 var(--s2);
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.tableWrap {
+  max-width: 100%;
+  margin: 0 0 var(--s3);
+  overflow-x: auto;
+}
+.tableWrap table {
+  border-collapse: collapse;
+  font-size: 14px;
+  line-height: 20px;
+}
+.tableWrap th,
+.tableWrap td {
+  padding: var(--s2) var(--s3);
+  text-align: left;
+  vertical-align: top;
+  box-shadow: inset 0 -1px 0 var(--track);
+}
+.tableWrap th {
+  font-weight: 600;
+}
+.image {
+  display: inline-block;
+  padding: 0 var(--s2);
+  border-radius: var(--r-inline);
+  background: var(--track);
+  font-size: 13.5px;
+}
+.root :global(.katex-display) {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: var(--s1) 0;
+}
+.streaming > :last-child::after {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: var(--sun-500);
+  animation: blink 1s steps(2, start) infinite;
+}
+@keyframes blink {
+  to {
+    visibility: hidden;
+  }
+}

@@ -1,0 +1,147 @@
+/* UX §12 tokens: the single source of truth. Components use tokens, never raw hex. */
+:root {
+  /* Sun */
+  --sun-50: #fffae6;
+  --sun-100: #fff2bf;
+  --sun-200: #ffe98f;
+  --sun-300: #ffe070;
+  --sun-400: #ffd85f;
+  --sun-500: #f2c230;
+  --sun-600: #d4a017;
+  --sun-700: #9c7400;
+  --sun-800: #6b4f00;
+  /* Ink */
+  --ink-50: #f6f6f4;
+  --ink-100: #efefec;
+  --ink-200: #e2e2df;
+  --ink-300: #c7c7c4;
+  --ink-400: #9a9a9a;
+  --ink-500: #6b6b6b;
+  --ink-600: #5a5a5a;
+  --ink-700: #3f3f3f;
+  --ink-800: #2a2a2a;
+  --ink-900: #1b1b1b;
+  --ink-950: #121212;
+  --on-sun: #1b1b1b; /* never themed */
+  /* Functional */
+  --success-bg: #ddebd3;
+  --success-fg: #2f5d1f;
+  --danger-bg: #f6d9d2;
+  --danger-fg: #8e2b1b;
+  /* Surfaces (themed) */
+  --text: var(--ink-900);
+  --text-2: var(--ink-600);
+  --text-3: var(--ink-500);
+  --glass: rgba(255, 255, 255, 0.66);
+  --glass-line: rgba(255, 255, 255, 0.85);
+  --solid: var(--ink-50);
+  --emphasis: var(--ink-800);
+  --on-emphasis: #ffffff;
+  --btn-primary: var(--ink-800);
+  --on-btn-primary: #ffffff;
+  /* Additions derived from UX §2.4, §5, §10 (still tokens, so no raw hex in components) */
+  --canvas:
+    radial-gradient(70% 70% at 100% 100%, rgba(255, 222, 120, 0.85) 0%, rgba(255, 222, 120, 0) 70%),
+    radial-gradient(55% 60% at 100% 0%, rgba(250, 236, 170, 0.75) 0%, rgba(250, 236, 170, 0) 70%),
+    linear-gradient(135deg, #e1e3e6 0%, #f1f0e7 52%, #f7efc8 100%);
+  --white: #ffffff;
+  --track: rgba(0, 0, 0, 0.09);
+  --hatch-line: rgba(0, 0, 0, 0.07);
+  --hatch: repeating-linear-gradient(135deg, var(--hatch-line) 0 1.5px, transparent 1.5px 6px);
+  --field-bg: rgba(255, 255, 255, 0.85);
+  --field-line: var(--ink-300);
+  --overlay: rgba(18, 18, 18, 0.5);
+  --focus: var(--ink-900);
+  --focus-halo: #ffffff;
+  --link: var(--ink-900);
+  /* Type */
+  --font-display: "Outfit", "Poppins", sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, monospace;
+  /* Space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+  --s12: 48px;
+  --s16: 64px;
+  /* Radius */
+  --r-shell: 30px;
+  --r-card: 28px;
+  --r-panel: 22px;
+  --r-input: 16px;
+  --r-cell: 13px;
+  --r-pill: 999px;
+  --r-inline: 6px;
+  /* Elevation */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 30px -12px rgba(70, 58, 10, 0.14);
+  --shadow-float: 0 24px 48px -16px rgba(30, 25, 5, 0.28);
+  /* Motion */
+  --t-fast: 120ms;
+  --t-base: 160ms;
+  --t-modal: 220ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Layout */
+  --sidebar-w: 88px;
+  --rail-w: 72px;
+  --touch: 44px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --text: #f4f3ee;
+    --text-2: #b5b5b0;
+    --text-3: #a0a09b;
+    --glass: rgba(255, 255, 255, 0.06);
+    --glass-line: rgba(255, 255, 255, 0.1);
+    --solid: #232322;
+    --emphasis: #323230;
+    --btn-primary: var(--sun-400);
+    --on-btn-primary: var(--on-sun);
+    --canvas:
+      radial-gradient(70% 70% at 100% 100%, rgba(190, 148, 20, 0.42) 0%, rgba(190, 148, 20, 0) 70%),
+      radial-gradient(55% 60% at 100% 0%, rgba(120, 96, 20, 0.25) 0%, rgba(120, 96, 20, 0) 70%),
+      linear-gradient(135deg, #131416 0%, #1a1a19 55%, #26210f 100%);
+    --track: rgba(255, 255, 255, 0.14);
+    --hatch-line: rgba(255, 255, 255, 0.09);
+    --field-bg: rgba(255, 255, 255, 0.07);
+    --field-line: rgba(255, 255, 255, 0.28);
+    --focus: var(--sun-400);
+    --focus-halo: #121212;
+    --link: var(--sun-300);
+    --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+    --shadow-float: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --text: #f4f3ee;
+  --text-2: #b5b5b0;
+  --text-3: #a0a09b;
+  --glass: rgba(255, 255, 255, 0.06);
+  --glass-line: rgba(255, 255, 255, 0.1);
+  --solid: #232322;
+  --emphasis: #323230;
+  --btn-primary: var(--sun-400);
+  --on-btn-primary: var(--on-sun);
+  --canvas:
+    radial-gradient(70% 70% at 100% 100%, rgba(190, 148, 20, 0.42) 0%, rgba(190, 148, 20, 0) 70%),
+    radial-gradient(55% 60% at 100% 0%, rgba(120, 96, 20, 0.25) 0%, rgba(120, 96, 20, 0) 70%),
+    linear-gradient(135deg, #131416 0%, #1a1a19 55%, #26210f 100%);
+  --track: rgba(255, 255, 255, 0.14);
+  --hatch-line: rgba(255, 255, 255, 0.09);
+  --field-bg: rgba(255, 255, 255, 0.07);
+  --field-line: rgba(255, 255, 255, 0.28);
+  --focus: var(--sun-400);
+  --focus-halo: #121212;
+  --link: var(--sun-300);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 10px 30px -12px rgba(0, 0, 0, 0.5);
+  --shadow-float: 0 24px 48px -16px rgba(0, 0, 0, 0.7);
+  color-scheme: dark;
+}

@@ -1,0 +1,105 @@
+.root {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+.trigger {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s1);
+  width: 100%;
+  min-height: var(--touch);
+  padding: var(--s1);
+  border: 0;
+  border-radius: var(--r-panel);
+  background: transparent;
+  color: var(--text);
+}
+.trigger:hover,
+.trigger[aria-expanded="true"] {
+  background: var(--track);
+}
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+}
+.menu {
+  position: absolute;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  min-width: 220px;
+  max-width: calc(100vw - var(--s8));
+  padding: var(--s2);
+  border-radius: var(--r-panel);
+  background: var(--solid);
+  color: var(--text);
+  box-shadow: var(--shadow-float);
+}
+.side {
+  left: calc(100% + var(--s2));
+  bottom: 0;
+}
+.below {
+  top: calc(100% + var(--s2));
+  right: 0;
+}
+.who {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--s2) var(--s3) var(--s3);
+  box-shadow: 0 1px 0 var(--track);
+}
+.whoName {
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 20px;
+  overflow-wrap: anywhere;
+}
+.whoEmail {
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-2);
+  overflow-wrap: anywhere;
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: var(--touch);
+  padding: 0 var(--s3);
+  border: 0;
+  border-radius: var(--r-input);
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: left;
+}
+.item:hover,
+.item:focus-visible {
+  background: var(--track);
+}
+.item:disabled {
+  color: var(--text-3);
+}
+.danger {
+  color: var(--danger-fg);
+}
+:global([data-theme="dark"]) .danger {
+  color: var(--danger-bg);
+}
+@media (prefers-color-scheme: dark) {
+  :global(:root:not([data-theme="light"])) .danger {
+    color: var(--danger-bg);
+  }
+}

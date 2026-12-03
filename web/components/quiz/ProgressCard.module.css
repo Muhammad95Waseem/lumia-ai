@@ -1,0 +1,119 @@
+.side {
+  display: grid;
+  gap: var(--s4);
+  align-content: start;
+}
+.dark {
+  display: grid;
+  justify-items: center;
+  gap: var(--s4);
+  padding: var(--s6);
+  border-radius: var(--r-card);
+  background: var(--ink-800);
+  color: #fff;
+  box-shadow: var(--shadow-card);
+}
+.caption {
+  margin: 0;
+  font: 500 13px/16px var(--font-body);
+  color: var(--ink-300);
+}
+.big {
+  display: block;
+  font: 300 44px/48px var(--font-display);
+}
+.small {
+  display: block;
+  font: 400 13px/16px var(--font-body);
+  color: var(--ink-300);
+  text-align: center;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 12px/16px var(--font-body);
+  color: var(--ink-300);
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: var(--r-pill);
+  border: 1.5px solid var(--ink-300);
+}
+.answered {
+  background: var(--sun-300);
+  border-color: var(--sun-300);
+}
+.current {
+  background: #fff;
+  border-color: #fff;
+}
+.open {
+  background: transparent;
+}
+.submit {
+  width: 100%;
+}
+.submitButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  width: 100%;
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--sun-400);
+  color: var(--on-sun);
+  font: 500 16px/24px var(--font-body);
+  cursor: pointer;
+  transition: background var(--t-fast) ease-out;
+}
+.submitButton:hover:not(:disabled) {
+  background: var(--sun-300);
+}
+.submitButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+.submitButton:focus-visible {
+  outline: 3px solid var(--sun-400);
+  outline-offset: 3px;
+}
+.helper {
+  padding: var(--s5);
+  border-radius: var(--r-panel);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow-card);
+}
+.helperTitle {
+  margin: 0 0 var(--s1);
+  font: 500 16px/21px var(--font-display);
+  color: var(--text);
+}
+.helperText {
+  margin: 0;
+  font: 400 13.5px/20px var(--font-body);
+  color: var(--text-2);
+}
+@media (max-width: 1023px) {
+  .side {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+@media (max-width: 599px) {
+  .dark {
+    padding: var(--s4);
+  }
+}

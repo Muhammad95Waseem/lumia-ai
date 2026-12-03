@@ -1,0 +1,129 @@
+.question {
+  display: grid;
+  gap: var(--s5);
+}
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.number {
+  margin: 0;
+  font: 400 28px/34px var(--font-display);
+  color: var(--text);
+  outline: none;
+}
+.counter {
+  padding: 2px var(--s3);
+  border-radius: var(--r-pill);
+  background: var(--ink-800);
+  color: #fff;
+  font: 500 13px/20px var(--font-body);
+}
+.prompt {
+  max-width: 760px;
+  font: 400 24px/32px var(--font-display);
+  color: var(--text);
+}
+.prompt > * {
+  margin: 0;
+}
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  min-height: 84px;
+  padding: 0 var(--s5);
+  border: 1.5px solid var(--ink-200);
+  border-radius: var(--r-panel);
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--ink-900);
+  text-align: left;
+  font: 400 16px/22px var(--font-body);
+  cursor: pointer;
+  transition:
+    background var(--t-base) ease-out,
+    border-color var(--t-base) ease-out;
+}
+.option:hover:not(:disabled) {
+  border-color: var(--ink-300);
+  background: #fff;
+}
+.option:focus-visible {
+  outline: 3px solid var(--ink-900);
+  outline-offset: 3px;
+}
+.option:disabled {
+  cursor: default;
+}
+.on {
+  background: var(--ink-800);
+  border: 2px solid var(--ink-900);
+  color: #fff;
+  padding: 0 calc(var(--s5) - 0.5px);
+}
+.on:hover:not(:disabled) {
+  background: var(--ink-800);
+  border-color: var(--ink-900);
+}
+.letter {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--r-pill);
+  background: var(--ink-100);
+  color: var(--ink-900);
+  font: 600 14px/20px var(--font-body);
+}
+.on .letter {
+  background: var(--sun-400);
+  color: var(--on-sun);
+}
+.text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.text p {
+  margin: 0;
+}
+.check {
+  flex: none;
+  display: inline-grid;
+  color: var(--sun-400);
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  .options {
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+  }
+  .option {
+    min-height: 64px;
+    padding: 0 var(--s4);
+  }
+  .prompt {
+    font-size: 20px;
+    line-height: 28px;
+  }
+  .number {
+    font-size: 24px;
+    line-height: 30px;
+  }
+}

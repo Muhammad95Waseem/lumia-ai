@@ -1,0 +1,66 @@
+# Builds, self-tests and publishes the pinned sandbox snapshot (TD 8.6; PRD SBX-19).
+# Weekly (a snapshot is not kept forever), on every change under sandbox/, and on demand.
+# A failed self-test fails the job before the publish step, so the previous snapshot stays in use.
+#
+# UNVERIFIED (gate IG-8): the action versions below are tags written from memory. Pin each to a commit SHA
+# (`uses: owner/repo@<sha> # v4`) after checking the tag on its release page. Run this workflow once by hand
+# ("Run workflow") before relying on it: it is the first check of every UNVERIFIED item in sandbox/README.md.
+name: snapshot
+
+on:
+  schedule:
+    - cron: "17 3 * * 1"
+  push:
+    branches: [main]
+    paths:
+      - "sandbox/**"
+      - ".github/workflows/snapshot.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sandbox-snapshot
+  cancel-in-progress: false
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: sandbox
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install (locked when a lockfile is committed)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else npm install --no-audit --no-fund; fi
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Tests (self-test logic and the real harness)
+        run: npm test
+
+      - name: Build the image, self-test it and take the snapshot
+        id: build
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+        run: npm run snapshot
+
+      - name: Publish the identifier and redeploy
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM_ID: ${{ secrets.VERCEL_TEAM_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+          SNAPSHOT_ID: ${{ steps.build.outputs.snapshot_id }}
+        run: npm run publish-snapshot

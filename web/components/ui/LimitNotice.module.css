@@ -1,0 +1,18 @@
+.root {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-panel);
+  background: var(--sun-100);
+  color: var(--sun-800);
+  font-size: 14px;
+  line-height: 20px;
+}
+.root svg {
+  flex: none;
+  margin-top: 1px;
+}
+.root strong {
+  font-weight: 600;
+}

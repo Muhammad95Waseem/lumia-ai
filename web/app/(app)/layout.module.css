@@ -1,0 +1,24 @@
+.app {
+  min-height: 100dvh;
+}
+.main {
+  min-width: 0;
+  min-height: 100dvh;
+  margin-left: var(--sidebar-w);
+  padding: var(--s8);
+}
+.main:focus {
+  outline: none;
+}
+@media (max-width: 1023px) {
+  .main {
+    margin-left: var(--rail-w);
+    padding: var(--s6);
+  }
+}
+@media (max-width: 599px) {
+  .main {
+    margin-left: 0;
+    padding: calc(56px + var(--s4)) var(--s4) calc(64px + var(--s4) + env(safe-area-inset-bottom));
+  }
+}

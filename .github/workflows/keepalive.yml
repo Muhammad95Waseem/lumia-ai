@@ -1,0 +1,25 @@
+# Keeps the free Supabase project from pausing after a week of low activity (Architecture AD-2, TD 14).
+# It runs one query over a real database connection. /api/health runs no database query, so it cannot do this job.
+# The daily backup connects to the database too; this workflow is the second line.
+name: Keep-alive
+
+on:
+  schedule:
+    - cron: "43 5 * * 1,4"   # Monday and Thursday 05:43 UTC: more often than "weekly" so one missed run cannot cause a pause
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Query the production database
+        env:
+          SUPABASE_DB_URL_PROD: ${{ secrets.SUPABASE_DB_URL_PROD }}
+        run: |
+          set -euo pipefail
+          [ -n "$SUPABASE_DB_URL_PROD" ] || { echo "Secret SUPABASE_DB_URL_PROD is not set"; exit 1; }
+          psql "$SUPABASE_DB_URL_PROD" -v ON_ERROR_STOP=1 -c "select 1"

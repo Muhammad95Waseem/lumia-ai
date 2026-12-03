@@ -1,0 +1,32 @@
+.panel {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+  font: 400 15px/24px var(--font-body);
+}
+.empty {
+  margin: 0;
+  font: 400 15px/24px var(--font-body);
+  color: var(--text-2);
+}
+.progress {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  font: 500 13px/20px var(--font-body);
+}
+.note {
+  margin: 0;
+  padding: var(--s1) var(--s3);
+  border-radius: var(--r-pill);
+  background: var(--sun-100);
+  color: var(--on-sun);
+  font: 500 13px/20px var(--font-body);
+}
+.failed {
+  display: grid;
+  gap: var(--s2);
+  justify-items: start;
+  width: 100%;
+}

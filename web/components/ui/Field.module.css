@@ -1,0 +1,33 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+}
+.label {
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--text);
+}
+.hint {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--text-2);
+}
+.error {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--s2);
+  align-self: flex-start;
+  padding: var(--s1) var(--s3);
+  border-radius: var(--r-cell);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.error svg {
+  flex: none;
+  margin-top: 2px;
+}

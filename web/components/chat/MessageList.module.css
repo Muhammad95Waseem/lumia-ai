@@ -1,0 +1,19 @@
+.scroller {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--s2);
+  overscroll-behavior: contain;
+}
+.content {
+  display: grid;
+  gap: var(--s6);
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: var(--s4) 0 var(--s6);
+}
+.more {
+  display: flex;
+  justify-content: center;
+}

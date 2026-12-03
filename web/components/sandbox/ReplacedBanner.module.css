@@ -1,0 +1,16 @@
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  padding: var(--s3) var(--s5);
+  border-radius: var(--r-panel);
+  background: var(--sun-100);
+  color: var(--on-sun);
+}
+.text {
+  flex: 1;
+  min-width: 200px;
+  margin: 0;
+  font: 500 14px/20px var(--font-body);
+}

@@ -1,0 +1,216 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: var(--s4) var(--s5);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  box-shadow: var(--shadow-card);
+}
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.pills {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+}
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--ink-200);
+  border-radius: var(--r-pill);
+  background: #fff;
+  color: var(--ink-900);
+  font: 500 13px/20px var(--font-body);
+  cursor: pointer;
+}
+.pill:hover {
+  border-color: var(--ink-300);
+}
+.pill:focus-visible,
+.tab:focus-visible {
+  outline: 3px solid var(--ink-900);
+  outline-offset: 3px;
+}
+.selected {
+  border: 2px solid var(--ink-800);
+  padding: 0 13px;
+}
+.statusIcon {
+  display: inline-grid;
+}
+.passed .statusIcon {
+  color: var(--success-fg);
+}
+.failed .statusIcon {
+  color: var(--danger-fg);
+}
+.tabs {
+  display: inline-flex;
+  gap: var(--s1);
+  padding: 3px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.6);
+}
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 34px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-2);
+  font: 500 13px/20px var(--font-body);
+  cursor: pointer;
+}
+.tabOn {
+  background: var(--emphasis);
+  color: var(--on-emphasis);
+}
+.tabStatus {
+  display: inline-grid;
+}
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding-top: var(--s4);
+}
+.stack {
+  display: grid;
+  gap: var(--s3);
+}
+.boxes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s3);
+}
+.box,
+.waiting {
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-panel);
+  background: rgba(255, 255, 255, 0.75);
+  min-width: 0;
+}
+.waiting {
+  border: 1px dashed var(--ink-300);
+  background: transparent;
+}
+.fail {
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.pass {
+  background: var(--success-bg);
+  color: var(--success-fg);
+}
+.label {
+  margin: 0 0 var(--s1);
+  font: 500 12px/16px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+.fail .label,
+.pass .label {
+  color: inherit;
+}
+.meta {
+  text-transform: none;
+  letter-spacing: 0;
+}
+.pre {
+  margin: 0;
+  font: 400 13px/20px var(--font-mono);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: inherit;
+}
+.hint {
+  margin: 0;
+  font: 400 13px/20px var(--font-body);
+  color: var(--text-2);
+}
+.compile {
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-panel);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.compile .label {
+  color: inherit;
+}
+.summary {
+  margin: 0;
+  font: 500 13px/20px var(--font-body);
+  color: var(--text-2);
+}
+.hiddenFail {
+  margin: 0;
+  font: 500 13px/20px var(--font-body);
+  color: var(--danger-fg);
+}
+.note {
+  margin: 0;
+  width: fit-content;
+  padding: var(--s1) var(--s3);
+  border-radius: var(--r-pill);
+  background: var(--sun-100);
+  color: var(--on-sun);
+  font: 500 13px/20px var(--font-body);
+}
+.running {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  margin: 0;
+  font: 500 13px/20px var(--font-body);
+}
+.unavailable {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-panel);
+  background: var(--sun-100);
+  color: var(--on-sun);
+}
+.unavailable p {
+  flex: 1;
+  margin: 0;
+  min-width: 200px;
+  font: 400 14px/20px var(--font-body);
+}
+.reflection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-panel);
+  background: rgba(255, 255, 255, 0.75);
+}
+.reflection p {
+  margin: 0;
+  font: 400 14px/20px var(--font-body);
+}
+@media (max-width: 599px) {
+  .boxes {
+    grid-template-columns: 1fr;
+  }
+  .panel {
+    padding: var(--s3);
+  }
+}

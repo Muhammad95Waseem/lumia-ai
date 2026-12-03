@@ -1,0 +1,28 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s10) var(--s4);
+  text-align: center;
+}
+.mark {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--r-panel);
+  background-color: var(--track);
+}
+.title {
+  font-size: 20px;
+  line-height: 25px;
+  font-weight: 500;
+}
+.message {
+  max-width: 40ch;
+  color: var(--text-2);
+  font-size: 15px;
+  line-height: 24px;
+}
+.action {
+  margin-top: var(--s2);
+}

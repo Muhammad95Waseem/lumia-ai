@@ -1,0 +1,9 @@
+.editor {
+  min-height: 220px;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--ink-900);
+}
+.editor :global(.cm-editor) {
+  height: 100%;
+}

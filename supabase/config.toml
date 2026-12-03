@@ -1,0 +1,71 @@
+# Local Supabase stack (Supabase CLI). Hosted projects (lumia-dev, lumia-prod) are configured in the dashboard:
+# docs/RUNBOOK.md section 3 lists every setting. Keys below were checked against the CLI configuration reference.
+project_id = "lumia"
+
+[api]
+enabled = true
+port = 54321
+schemas = ["public"]
+extra_search_path = ["public", "extensions"]
+max_rows = 1000
+
+[db]
+port = 54322
+shadow_port = 54320
+# UNVERIFIED (gate IG-3): must equal the major version of the hosted project (dashboard > Settings > Infrastructure).
+# The SQL uses only features available from PostgreSQL 15. CI also tests on plain PostgreSQL 16.
+major_version = 17
+
+[db.seed]
+enabled = true
+sql_paths = ["./seed.sql"]
+
+[studio]
+enabled = true
+port = 54323
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+# /auth/confirm is the server route that calls verifyOtp({ token_hash, type }) (TD 9.13).
+additional_redirect_urls = ["http://localhost:3000/auth/confirm", "http://localhost:3000/**"]
+jwt_expiry = 3600
+enable_refresh_token_rotation = true
+refresh_token_reuse_interval = 10
+enable_signup = true
+enable_anonymous_sign_ins = false
+enable_manual_linking = false
+# One password policy for sign-up and reset (PRD AUTH-S1).
+minimum_password_length = 8
+password_requirements = "lower_upper_letters_digits_symbols"
+# Asymmetric JWT signing (gate IG-2). On the hosted projects it is enabled in the dashboard
+# (Authentication > JWT Signing Keys). Locally the CLI ships a built-in ES256 development key, so nothing is set here.
+# UNVERIFIED for the CLI in use: `signing_keys_path` expects a JSON ARRAY of JWKs in a file that must exist,
+# and the CLI issue tracker reports local-stack failures with PostgREST when it is set. Leave it unset unless a
+# test of the API against the local stack needs a custom key, then see docs/RUNBOOK.md section 9.
+# signing_keys_path = "./signing_keys.json"
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+# Email confirmation on: no session exists for an unverified address (PRD SEC-1, AUTH-S3).
+enable_confirmations = true
+# A password change needs a recent login or a fresh OTP (PRD AUTH-R2).
+secure_password_change = true
+max_frequency = "60s"
+# OTP for password recovery (PRD AUTH-F). Agent 5's OtpInput assumes this length. Single place to change it.
+# UNVERIFIED: the PRD pages in the package gave no number; 6 digits and 3600 s are the Supabase defaults.
+otp_length = 6
+otp_expiry = 600
+
+# Templates are written by Agent 5 (supabase/templates/). The files must exist before `supabase start`.
+[auth.email.template.confirmation]
+subject = "Confirm your Lumia AI account"
+content_path = "./supabase/templates/confirm_signup.html"
+
+[auth.email.template.recovery]
+subject = "Your Lumia AI password reset code"
+content_path = "./supabase/templates/recovery_otp.html"
+
+# Magic link, invite and email-change emails are not used (PRD AUTH-S11); no flow in the application sends them.
+# Security-notification emails are off by default. CAPTCHA (PRD AUTH-S5) is a hosted-project setting.

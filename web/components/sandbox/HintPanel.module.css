@@ -1,0 +1,36 @@
+.section {
+  display: grid;
+  gap: var(--s3);
+  justify-items: start;
+  padding-top: var(--s4);
+  border-top: 1px solid var(--ink-200);
+}
+.heading {
+  margin: 0;
+  font: 500 12px/16px var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+.level {
+  margin: 0;
+  font: 400 14px/20px var(--font-body);
+  color: var(--text-2);
+}
+.hint {
+  display: grid;
+  gap: var(--s1);
+  width: 100%;
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-panel);
+  background: rgba(255, 255, 255, 0.75);
+}
+.hintLevel {
+  margin: 0;
+  font: 500 12px/16px var(--font-body);
+  color: var(--text-2);
+}
+.solution {
+  display: grid;
+  gap: var(--s4);
+}

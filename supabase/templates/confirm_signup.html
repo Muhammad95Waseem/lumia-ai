@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Confirm your email for Lumia AI</title>
+  </head>
+  <body style="margin:0;padding:0;background-color:#f6f6f4;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f6f6f4;">
+      <tr>
+        <td align="center" style="padding:24px 16px;">
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:480px;background-color:#ffffff;border-radius:16px;">
+            <tr>
+              <td style="padding:32px 28px;font-family:Inter,'Helvetica Neue',Arial,sans-serif;font-size:16px;line-height:24px;color:#1b1b1b;">
+                <p style="margin:0 0 8px 0;font-size:20px;line-height:26px;font-weight:600;">Lumia AI</p>
+                <h1 style="margin:0 0 16px 0;font-size:24px;line-height:30px;font-weight:600;">Confirm your email</h1>
+                <p style="margin:0 0 24px 0;">
+                  Welcome to Lumia AI. Confirm that this is your email address to finish creating your account.
+                </p>
+                <table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 24px 0;">
+                  <tr>
+                    <td style="background-color:#2a2a2a;border-radius:999px;">
+                      <a
+                        href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=signup"
+                        style="display:inline-block;padding:14px 28px;font-size:16px;line-height:20px;font-weight:600;color:#ffffff;text-decoration:none;"
+                        >Confirm email</a
+                      >
+                    </td>
+                  </tr>
+                </table>
+                <p style="margin:0 0 8px 0;font-size:14px;line-height:20px;color:#5a5a5a;">
+                  If the button does not work, copy this address into your browser:
+                </p>
+                <p style="margin:0 0 24px 0;font-size:14px;line-height:20px;word-break:break-all;color:#1b1b1b;">
+                  {{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&amp;type=signup
+                </p>
+                <p style="margin:0 0 8px 0;font-size:14px;line-height:20px;color:#5a5a5a;">
+                  This link expires, and it works once. If it has expired, open Lumia AI and choose
+                  Resend verification email.
+                </p>
+                <p style="margin:0;font-size:14px;line-height:20px;color:#5a5a5a;">
+                  If you did not create a Lumia AI account, you can ignore this email. Nothing happens
+                  until the link is used.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

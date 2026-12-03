@@ -1,0 +1,116 @@
+.wrap {
+  display: grid;
+  gap: var(--s2);
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+}
+.summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  width: fit-content;
+  margin: 0 auto;
+  padding: var(--s1) var(--s3);
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.7);
+  font: 500 13px/20px var(--font-body);
+  color: var(--text);
+}
+.bar {
+  display: grid;
+  gap: var(--s2);
+  padding: var(--s3) var(--s5) var(--s3);
+  border-radius: 30px;
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: var(--shadow-card);
+}
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.textarea {
+  width: 100%;
+  resize: none;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink-900);
+  font: 400 16px/24px var(--font-body);
+  max-height: 192px;
+  padding: var(--s1) 0;
+}
+.textarea::placeholder {
+  color: var(--ink-500);
+}
+.bar:focus-within {
+  box-shadow:
+    var(--shadow-card),
+    0 0 0 3px var(--sun-400);
+}
+.footer {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s3);
+  justify-content: space-between;
+}
+.disclosure {
+  margin: 0;
+  font: 500 12px/16px var(--font-body);
+  color: var(--ink-600);
+}
+.send {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--ink-800);
+  color: var(--sun-400);
+  cursor: pointer;
+  transition:
+    background var(--t-fast) ease-out,
+    transform var(--t-fast) ease-out;
+}
+.send:hover {
+  background: var(--ink-700);
+}
+.send:active {
+  transform: scale(0.98);
+}
+.send:focus-visible {
+  outline: 3px solid var(--ink-900);
+  outline-offset: 3px;
+}
+.send[data-disabled="true"] {
+  background: var(--ink-100);
+  color: var(--ink-400);
+  cursor: not-allowed;
+}
+.status {
+  min-height: 16px;
+  margin: 0;
+  text-align: right;
+  font: 500 12px/16px var(--font-body);
+  color: var(--text-2);
+}
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 599px) {
+  .bar {
+    border-radius: var(--r-card);
+    padding: var(--s3) var(--s4);
+  }
+  .disclosure {
+    font-size: 12px;
+  }
+}

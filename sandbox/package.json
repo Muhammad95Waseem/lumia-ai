@@ -1,0 +1,20 @@
+{
+  "name": "lumia-sandbox",
+  "private": true,
+  "type": "module",
+  "description": "Builds, self-tests and publishes the pinned Vercel Sandbox snapshot (TD 8.6)",
+  "engines": { "node": ">=22.12 <23" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p .",
+    "test": "node --experimental-strip-types --test selftest.test.ts publish_snapshot.test.ts",
+    "snapshot": "node --experimental-strip-types build_snapshot.ts",
+    "publish-snapshot": "node --experimental-strip-types publish_snapshot.ts"
+  },
+  "dependencies": {
+    "@vercel/sandbox": "3.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "typescript": "5.9.3"
+  }
+}

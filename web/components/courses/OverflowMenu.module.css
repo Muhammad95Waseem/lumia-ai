@@ -1,0 +1,63 @@
+.root {
+  position: relative;
+}
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted, #5a5a5a);
+  cursor: pointer;
+}
+.trigger:hover {
+  background: var(--glass, rgba(0, 0, 0, 0.06));
+}
+.trigger:focus-visible,
+.item:focus-visible {
+  outline: 3px solid var(--text, #1b1b1b);
+  outline-offset: 2px;
+}
+@media (pointer: coarse) {
+  .trigger {
+    width: 44px;
+    height: 44px;
+  }
+}
+.menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 20;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--solid, #fff);
+  border: 1px solid var(--glass-line, rgba(0, 0, 0, 0.12));
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text, #1b1b1b);
+  font: 500 14px var(--font-body, Inter, sans-serif);
+  text-align: left;
+  cursor: pointer;
+}
+.item:hover {
+  background: var(--glass, rgba(0, 0, 0, 0.06));
+}
+.danger {
+  color: var(--danger, #a3261f);
+}

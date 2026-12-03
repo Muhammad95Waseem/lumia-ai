@@ -1,0 +1,40 @@
+.welcome {
+  display: grid;
+  justify-items: center;
+  gap: var(--s2);
+  text-align: center;
+  padding-top: var(--s12);
+}
+.art {
+  position: relative;
+  width: 150px;
+  height: 120px;
+  display: grid;
+  place-items: center;
+}
+.big {
+  color: var(--sun-400);
+}
+.small {
+  position: absolute;
+  right: 12px;
+  bottom: 8px;
+  color: var(--ink-800);
+}
+.title {
+  margin: 0;
+  font: 300 58px/60px var(--font-display);
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+.subtitle {
+  margin: 0;
+  font: 400 17px/30px var(--font-body);
+  color: var(--text-2);
+}
+@media (max-width: 599px) {
+  .title {
+    font-size: 40px;
+    line-height: 44px;
+  }
+}

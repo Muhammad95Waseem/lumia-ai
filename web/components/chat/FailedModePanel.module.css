@@ -1,0 +1,18 @@
+.panel {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+  max-width: 720px;
+  margin-top: var(--s3);
+  padding: var(--s3) var(--s4);
+  border-radius: var(--r-panel);
+  background: var(--danger-bg);
+  color: var(--danger-fg);
+}
+.text {
+  flex: 1;
+  min-width: 200px;
+  margin: 0;
+  font: 400 14px/20px var(--font-body);
+}

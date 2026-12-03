@@ -1,0 +1,30 @@
+.header {
+  display: none;
+}
+@media (max-width: 599px) {
+  .header {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    padding: 0 var(--s4);
+    background: var(--solid);
+    box-shadow: 0 1px 0 var(--track);
+    color: var(--text);
+  }
+}
+.logo {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--text);
+  text-decoration: none;
+}
+.account {
+  position: relative;
+}

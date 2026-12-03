@@ -1,0 +1,36 @@
+.control {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--r-input);
+  background: var(--field-bg);
+  color: var(--text);
+  box-shadow: inset 0 0 0 1.5px var(--field-line);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 24px;
+  transition: box-shadow var(--t-base) var(--ease);
+}
+.control::placeholder {
+  color: var(--text-3);
+  opacity: 1;
+}
+.control:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 1.5px var(--text-3);
+}
+.control:disabled {
+  background-image: var(--hatch);
+  color: var(--text-3);
+  border-style: dashed;
+}
+.area {
+  padding: var(--s3) var(--s4);
+  resize: vertical;
+  min-height: 96px;
+}
+.invalid,
+.invalid:hover:not(:disabled) {
+  box-shadow: inset 0 0 0 2px var(--danger-fg);
+}

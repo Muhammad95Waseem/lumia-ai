@@ -1,0 +1,276 @@
+# CI (TD 13.4). Runs on every pull request, on main, and on demand.
+# UNVERIFIED: action versions were read from release pages in November 2026 and never run in this repository.
+# First run: open the Actions tab and fix any version that does not resolve (docs/RUNBOOK.md section 9).
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Dummy values for tests and builds only. They are not credentials; the bundle check below greps the build for them.
+  APP_ENV: local
+  ALLOWED_ORIGINS: '["http://localhost:3000"]'
+  SUPABASE_URL: http://127.0.0.1:54321
+  SUPABASE_SECRET_KEY: sb_secret_ci_dummy_value_not_a_credential_0000
+  GEMINI_API_KEY: ci-dummy-gemini-key-not-a-credential-0000000
+  GEMINI_MODEL: ci-dummy-model
+  SANDBOX_SNAPSHOT_ID: snap_ci_dummy
+  CRON_SECRET: ci-dummy-cron-secret-0123456789abcdef0123456789abcdef
+  INTERNAL_API_SECRET: ci-dummy-internal-secret-0123456789abcdef0123456789abcdef
+  WORKFLOW_START_SECRET: ci-dummy-workflow-secret-0123456789abcdef0123456789abcdef
+  WEB_INTERNAL_URL: http://localhost:3000
+  API_INTERNAL_URL: http://localhost:8000
+  NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
+  NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: sb_publishable_ci_dummy_value
+  NEXT_PUBLIC_API_URL: http://localhost:8000
+
+jobs:
+  # ------------------------------------------------------------------ database
+  database:
+    name: Database (PostgreSQL 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Apply every migration to an empty database
+        run: |
+          set -euo pipefail
+          psql --version
+          createdb lumia_test
+          export PGDATABASE=lumia_test
+          psql -v ON_ERROR_STOP=1 -q -f supabase/tests/stub_supabase.sql
+          for f in $(ls supabase/migrations/*.sql | LC_ALL=C sort); do
+            echo "applying $f"
+            psql -v ON_ERROR_STOP=1 -q -f "$f"
+          done
+
+      - name: Run every SQL test (9000 last)
+        run: |
+          set -euo pipefail
+          export PGDATABASE=lumia_test
+          for f in $(ls supabase/tests/*.sql | LC_ALL=C sort | grep -v '/stub_supabase.sql$' | grep -v '/9000_'); do
+            echo "running $f"
+            psql -v ON_ERROR_STOP=1 -q -f "$f"
+          done
+          out=$(psql -v ON_ERROR_STOP=1 -tA -f supabase/tests/9000_tests.sql)
+          echo "$out"
+          echo "$out" | grep -q 'ALL DATABASE TESTS PASSED'
+
+      - name: Prove the 0020 tests fail on the baseline alone (the gaps are real)
+        run: |
+          set -uo pipefail
+          test -f supabase/tests/0020_tenant_integrity_tests.sql || { echo "no 0020 tests"; exit 0; }
+          createdb lumia_baseline
+          export PGDATABASE=lumia_baseline
+          psql -v ON_ERROR_STOP=1 -q -f supabase/tests/stub_supabase.sql
+          for f in supabase/migrations/0001_schema.sql supabase/migrations/0002_functions.sql supabase/migrations/0003_security.sql; do
+            psql -v ON_ERROR_STOP=1 -q -f "$f" || exit 1
+          done
+          if out=$(psql -v ON_ERROR_STOP=1 -q -f supabase/tests/0020_tenant_integrity_tests.sql 2>&1); then
+            echo "The 0020 tests passed on the baseline: they prove nothing."; exit 1
+          fi
+          echo "$out" | grep -q 'must be rejected' || { echo "Failed for another reason:"; echo "$out"; exit 1; }
+          echo "Baseline fails as expected."
+
+      - name: Forward compatibility on a populated baseline
+        run: |
+          set -euo pipefail
+          createdb lumia_populated
+          export PGDATABASE=lumia_populated
+          psql -v ON_ERROR_STOP=1 -q -f supabase/tests/stub_supabase.sql
+          for f in supabase/migrations/0001_schema.sql supabase/migrations/0002_functions.sql supabase/migrations/0003_security.sql; do
+            psql -v ON_ERROR_STOP=1 -q -f "$f"
+          done
+          psql -v ON_ERROR_STOP=1 -q <<'SQL'
+          insert into auth.users (id, email, raw_user_meta_data) values
+            ('00000000-0000-0000-0000-0000000000c3', 'c@example.com', '{"first_name":"Cy","last_name":"Fox"}');
+          select public.create_subject_with_topics('00000000-0000-0000-0000-0000000000c3', 'Algorithms', array['Sorting','Graphs']);
+          insert into public.chat_sessions (user_id, title) values ('00000000-0000-0000-0000-0000000000c3', 't');
+          insert into public.courses (user_id, title, generation_state) values ('00000000-0000-0000-0000-0000000000c3', 'C', 'ready');
+          select public.record_learning_event('00000000-0000-0000-0000-0000000000c3', 'quiz_submitted', null, null, 'q', 'k', '2026-11-09', now(), '{}');
+          SQL
+          for f in $(ls supabase/migrations/*.sql | LC_ALL=C sort | tail -n +4); do
+            echo "applying $f on populated data"
+            psql -v ON_ERROR_STOP=1 -q -f "$f"
+          done
+          test "$(psql -tAc 'select count(*) from subject_topics')" = "2"
+          test "$(psql -tAc 'select count(*) from chat_sessions')" = "1"
+          test "$(psql -tAc 'select count(*) from topic_match_jobs')" = "1"
+
+  # ------------------------------------------------------------------ supabase local stack
+  supabase-local:
+    name: Supabase local stack (db reset + SQL tests)
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Does this run need the local stack?
+        id: changes
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -q '^supabase/'; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "No change under supabase/: skipped."
+          fi
+      - if: steps.changes.outputs.run == 'true'
+        uses: supabase/setup-cli@v3
+        with:
+          version: 3.1.0
+      - name: Start the stack and apply migrations and seed
+        if: steps.changes.outputs.run == 'true'
+        run: |
+          set -euo pipefail
+          supabase start
+          supabase db reset
+      - name: Run the SQL tests against the local database
+        if: steps.changes.outputs.run == 'true'
+        env:
+          PGPASSWORD: postgres
+        run: |
+          set -euo pipefail
+          URL="postgresql://postgres@127.0.0.1:54322/postgres"
+          test "$(psql "$URL" -tAc "select count(*) from auth.users where email like '%@example.test'")" = "2"
+          for f in $(ls supabase/tests/*.sql | LC_ALL=C sort | grep -v '/stub_supabase.sql$' | grep -v '/9000_'); do
+            echo "running $f"; psql "$URL" -v ON_ERROR_STOP=1 -q -f "$f"
+          done
+          psql "$URL" -v ON_ERROR_STOP=1 -tA -f supabase/tests/9000_tests.sql | grep -q 'ALL DATABASE TESTS PASSED'
+      - name: Stop the stack
+        if: always() && steps.changes.outputs.run == 'true'
+        run: supabase stop --no-backup
+
+  # ------------------------------------------------------------------ back end
+  api:
+    name: Back end (ruff, mypy, pytest, pip-audit)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v8.3.2
+        with:
+          version: "0.13.7"
+      - name: Install (frozen when uv.lock is committed)
+        run: |
+          if [ -f uv.lock ]; then uv sync --frozen; else echo "no uv.lock: resolving (commit uv.lock, SD10)"; uv sync; fi
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy app
+      - name: Import check
+        run: uv run python -c "import app.main"
+      - name: Tests with coverage on business logic (>= 80%)
+        run: >-
+          uv run pytest --cov=app.limits --cov=app.judge --cov=app.events --cov=app.prompts
+          --cov-report=term-missing --cov-fail-under=80
+      - name: OpenAPI schemas match the given docs/openapi.json
+        run: |
+          set -euo pipefail
+          uv run python -c "import json; from app.main import app; print(json.dumps(app.openapi()))" | jq -S '.components.schemas' > /tmp/generated.json
+          jq -S '.components.schemas' ../docs/openapi.json > /tmp/given.json
+          jq -S --slurpfile g /tmp/given.json '. | with_entries(select(.key as $k | $g[0] | has($k)))' /tmp/generated.json > /tmp/generated_subset.json
+          diff /tmp/given.json /tmp/generated_subset.json
+      - name: pip-audit (runtime dependencies)
+        run: |
+          set -euo pipefail
+          uv export --no-dev --no-hashes --no-emit-project -o /tmp/requirements.txt
+          uvx --from pip-audit==2.10.1 pip-audit -r /tmp/requirements.txt --no-deps --disable-pip
+
+  # ------------------------------------------------------------------ front end
+  web:
+    name: Front end (types, lint, test, build, bundle checks)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - name: Use npm 11 (npm 10 crashes on this dependency tree)
+        run: npm install -g npm@11
+      - name: Install (npm ci when package-lock.json is committed)
+        run: |
+          if [ -f package-lock.json ]; then npm ci; else echo "no package-lock.json: installing (commit it, SD10)"; npm install; fi
+      - name: Type-drift check
+        run: |
+          npm run gen:api
+          git diff --exit-code -- lib/api-types.ts
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npx prettier --check .
+      - run: npm test
+      - name: Build
+        run: npm run build
+      - name: Bundle check (no secret reaches the browser)
+        run: |
+          set -u
+          fail=0
+          targets=".next/static"
+          [ -d .next/server/app ] && targets="$targets .next/server/app"
+          if grep -rIl -E 'sb_secret_|AIza' $targets --include='*.js' --include='*.html' --include='*.json' | grep -q .; then
+            echo "A secret prefix appears in the build output:"; grep -rIl -E 'sb_secret_|AIza' $targets --include='*.js' --include='*.html' --include='*.json'; fail=1
+          fi
+          for v in "$SUPABASE_SECRET_KEY" "$GEMINI_API_KEY" "$CRON_SECRET" "$INTERNAL_API_SECRET" "$WORKFLOW_START_SECRET"; do
+            if grep -rIlF -- "$v" $targets | grep -q .; then echo "A server secret value appears in the build output"; fail=1; fi
+          done
+          exit $fail
+      - name: Public variable check (no secret-looking NEXT_PUBLIC_ name)
+        run: |
+          set -u
+          names=$(grep -rhoE 'NEXT_PUBLIC_[A-Z0-9_]+' . --include='*.ts' --include='*.tsx' --include='*.json' --include='*.mjs' --include='.env.example' \
+                  --exclude-dir=node_modules --exclude-dir=.next | sort -u)
+          echo "$names"
+          bad=$(echo "$names" | grep -E 'SECRET|TOKEN|PASSWORD|KEY' | grep -v 'PUBLISHABLE_KEY' || true)
+          if [ -n "$bad" ]; then echo "Forbidden public variable names:"; echo "$bad"; exit 1; fi
+      - name: npm audit (runtime dependencies)
+        run: npm audit --omit=dev
+      - name: Install Playwright browser (when configured)
+        if: hashFiles('web/playwright.config.ts') != ''
+        run: npx playwright install --with-deps chromium
+      - name: Playwright journeys (when configured)
+        if: hashFiles('web/playwright.config.ts') != ''
+        run: npx playwright test
+
+  # ------------------------------------------------------------------ secret scan
+  secrets:
+    name: Secret scan (gitleaks)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      # UNVERIFIED: gitleaks-action needs a free licence key (GITLEAKS_LICENSE) when the repository belongs to an organisation.
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ${{ secrets.GITLEAKS_LICENSE }}

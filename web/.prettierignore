@@ -1,0 +1,10 @@
+lib/api-types.ts
+lib/db-types.ts
+.openapi.json
+.next
+node_modules
+coverage
+playwright-report
+test-results
+next-env.d.ts
+public/fonts

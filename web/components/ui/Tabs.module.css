@@ -1,0 +1,30 @@
+.list {
+  display: flex;
+  gap: var(--s1);
+  overflow-x: auto;
+  max-width: 100%;
+}
+.tab {
+  position: relative;
+  flex: none;
+  min-height: var(--touch);
+  padding: 0 var(--s4);
+  border: 0;
+  border-radius: var(--r-pill);
+  background: transparent;
+  color: var(--text-2);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+.tab:hover {
+  background: var(--track);
+}
+.selected {
+  background: var(--emphasis);
+  color: var(--on-emphasis);
+  font-weight: 600;
+}
+.selected:hover {
+  background: var(--emphasis);
+}

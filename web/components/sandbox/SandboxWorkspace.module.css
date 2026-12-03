@@ -1,0 +1,90 @@
+.root {
+  display: grid;
+  grid-template-columns: 480px minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  gap: 18px;
+  height: 100%;
+  min-height: 0;
+}
+.segment {
+  display: none;
+}
+.notice {
+  display: none;
+}
+.task {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.task > * {
+  flex: 1;
+}
+.work {
+  display: grid;
+  grid-template-rows: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 18px;
+  min-height: 0;
+  min-width: 0;
+}
+.editor,
+.results {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.editor > *,
+.results > * {
+  flex: 1;
+}
+
+/* Tablet and mobile: one panel at a time behind a segmented control (PRD 6.4.2). The editor stays mounted. */
+@media (max-width: 1023px) {
+  .root {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr);
+    gap: var(--s3);
+  }
+  .segment {
+    display: block;
+  }
+  .root[data-view="task"] .work {
+    display: none;
+  }
+  .root[data-view="code"] .task,
+  .root[data-view="code"] .results,
+  .root[data-view="results"] .task,
+  .root[data-view="results"] .editor {
+    display: none;
+  }
+  .root[data-view="code"] .work,
+  .root[data-view="results"] .work {
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .editor {
+    min-height: 360px;
+  }
+}
+@media (max-width: 599px) {
+  .notice {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s3);
+    margin: 0;
+    padding: var(--s2) var(--s4);
+    border-radius: var(--r-panel);
+    background: var(--sun-100);
+    color: var(--on-sun);
+    font: 500 13px/20px var(--font-body);
+  }
+  .dismiss {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: 600 13px/20px var(--font-body);
+    text-decoration: underline;
+    cursor: pointer;
+    min-height: 44px;
+  }
+}

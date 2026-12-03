@@ -1,0 +1,48 @@
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+.card {
+  display: grid;
+  gap: var(--s6);
+  padding: var(--s8);
+  border-radius: var(--r-card);
+  background: var(--glass);
+  border: 1px solid var(--glass-line);
+  backdrop-filter: blur(22px);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+}
+.caption {
+  margin: 0 0 calc(-1 * var(--s4));
+  font: 500 13px/16px var(--font-body);
+  color: var(--text-2);
+}
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s3);
+}
+.step {
+  display: inline-flex;
+  gap: var(--s2);
+}
+@media (max-width: 1023px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .card {
+    padding: var(--s6);
+  }
+}
+@media (max-width: 599px) {
+  .card {
+    padding: var(--s4);
+    gap: var(--s5);
+    backdrop-filter: none;
+    background: var(--solid);
+  }
+}

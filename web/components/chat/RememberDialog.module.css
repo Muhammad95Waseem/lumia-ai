@@ -1,0 +1,28 @@
+.stack {
+  display: grid;
+  gap: var(--s4);
+}
+.section {
+  display: grid;
+  gap: var(--s2);
+}
+.heading {
+  margin: 0;
+  font: 500 16px/21px var(--font-display);
+}
+.list {
+  margin: 0;
+  padding-left: var(--s5);
+  display: grid;
+  gap: var(--s1);
+  font: 400 15px/24px var(--font-body);
+}
+.updated {
+  margin: 0;
+  font: 400 13.5px/20px var(--font-body);
+  color: var(--text-2);
+}
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
